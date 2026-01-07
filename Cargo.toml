@@ -1,0 +1,20 @@
+[package]
+name = "rmcp-systemd"
+version = "0.1.0"
+edition = "2021"
+description = "MCP server for systemd service management (Linux)"
+license = "MIT"
+repository = "https://github.com/sqrew/rmcp-systemd"
+keywords = ["mcp", "systemd", "dbus", "rmcp", "linux"]
+categories = ["api-bindings", "os::linux-apis"]
+
+[dependencies]
+rmcp = { version = "0.12", features = ["server", "transport-io"] }
+tokio = { version = "1", features = ["full"] }
+zbus_systemd = { version = "0.25600", default-features = false, features = ["systemd1"] }
+zbus = "4.4"
+schemars = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1.0"
